@@ -1,0 +1,44 @@
+import { departments } from "../data/departments";
+
+// Static Generation (SSG)
+export async function getStaticProps() {
+  return {
+    props: {
+      departments
+    }
+  };
+}
+
+export default function Departments({ departments }) {
+  return (
+    <div style={{ padding: "20px", fontFamily: "Arial" }}>
+      <h1>KL University - Department Details</h1>
+      <p>This page uses Static Generation (getStaticProps).</p>
+
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
+          gap: "15px",
+          marginTop: "20px"
+        }}
+      >
+        {departments.map((dept, index) => (
+          <div
+            key={index}
+            style={{
+              border: "1px solid #ccc",
+              borderRadius: "8px",
+              padding: "15px",
+              background: "white"
+            }}
+          >
+            <h2>{dept.name}</h2>
+            <p><b>Faculty Name:</b> {dept.faculty}</p>
+            <p><b>Contact:</b> {dept.contact}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
